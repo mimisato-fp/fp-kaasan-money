@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
   "name": "fp-kaasan-money",
+  "preview_urls": false,
   "compatibility_date": "2026-06-09",
   "compatibility_flags": [
     "nodejs_compat"
