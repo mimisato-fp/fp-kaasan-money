@@ -15,16 +15,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ヘッダー＋ヒーロー一体型 */}
         <header>
           {/* ヒーローバナー */}
-          <div style={{background:"#fff", borderBottom:"4px solid #333", position:"relative", overflow:"hidden"}}>
+          <div style={{background:"#fffbeb", borderBottom:"4px solid #333", position:"relative", overflow:"hidden"}}>
 
-            {/* 上部カラーバー */}
-            <div style={{background:"#f9c900", height:"8px"}} />
 
             <div className="max-w-3xl mx-auto px-4 relative">
               {/* ナビ */}
-              <div className="flex justify-end gap-4 py-2" style={{borderBottom:"1px solid #f0f0f0"}}>
-                <Link href="/" className="text-xs font-black text-gray-500 hover:text-rose-500 transition-colors">ホーム</Link>
-                <Link href="/about" className="text-xs font-black text-gray-500 hover:text-rose-500 transition-colors">母さんとは？</Link>
+              <div className="flex justify-end gap-4 py-2" style={{borderBottom:"1px solid rgba(0,0,0,0.1)"}}>
+                <Link href="/" className="text-xs font-black text-gray-700 hover:text-gray-900 transition-colors">ホーム</Link>
+                <Link href="/about" className="text-xs font-black text-gray-700 hover:text-gray-900 transition-colors">母さんとは？</Link>
               </div>
 
               {/* メインコンテンツ */}
@@ -32,16 +30,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <div className="flex-1">
                   {/* バッジ */}
                   <div className="flex flex-wrap gap-2 mb-3">
-                    <span className="text-xs font-black px-2 py-0.5 rounded" style={{background:"#fecdd3", color:"#be123c"}}>FP2級・AFP</span>
-                    <span className="text-xs font-black px-2 py-0.5 rounded" style={{background:"#fef08a", color:"#a16207"}}>2児の母</span>
+                    <span className="text-xs font-black px-2 py-0.5 rounded" style={{background:"#fff", color:"#333", border:"1.5px solid #333"}}>FP2級・AFP</span>
+                    <span className="text-xs font-black px-2 py-0.5 rounded" style={{background:"#fff", color:"#333", border:"1.5px solid #333"}}>2児の母</span>
                   </div>
                   {/* タイトル */}
-                  <h1 className="font-black leading-tight mb-2" style={{fontSize:"clamp(1.4rem, 5vw, 2rem)", color:"#1c1917", letterSpacing:"-0.02em"}}>
+                  <h1 className="font-black leading-tight mb-2" style={{
+                    fontSize:"clamp(1.6rem, 6vw, 2.2rem)",
+                    color:"#92400e",
+                    letterSpacing:"-0.01em",
+                  }}>
                     FP母さんが<br />
-                    <span style={{color:"#f97316"}}>息子に教えた</span><br />
+                    息子に教えた<br />
                     お金の話
                   </h1>
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                  <p className="text-sm leading-relaxed" style={{color:"rgba(0,0,0,0.55)"}}>
                     難しいことを、やさしい言葉で。<br />FP資格を持つ母の体験談ブログ。
                   </p>
                 </div>
@@ -51,19 +53,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <img
                     src="/avatar2.png"
                     alt="FP母さん"
-                    className="w-32 h-32"
+                    className="w-48 h-48"
                     style={{borderRadius:"50%", objectFit:"cover", objectPosition:"center top"}}
                   />
                 </div>
-              </div>
-
-              {/* 下部カラーライン */}
-              <div className="flex" style={{height:"6px", marginLeft:"-1rem", marginRight:"-1rem"}}>
-                <div style={{flex:1, background:"#fecdd3"}} />
-                <div style={{flex:1, background:"#fde68a"}} />
-                <div style={{flex:1, background:"#bbf7d0"}} />
-                <div style={{flex:1, background:"#e9d5ff"}} />
-                <div style={{flex:1, background:"#bae6fd"}} />
               </div>
             </div>
           </div>
