@@ -15,8 +15,8 @@ export default function AboutPage() {
             style={{boxShadow:"3px 3px 0 rgba(0,0,0,0.2)"}}
           />
           <div>
-            <h1 className="text-xl font-black mb-1">FP母さんとは？</h1>
-            <p className="text-rose-100 text-sm">このブログを書いている人の話</p>
+            <h1 className="text-2xl font-black mb-1">FP母さんとは？</h1>
+            <p className="text-rose-100 text-base">このブログを書いている人の話</p>
             <div className="flex flex-wrap gap-1 mt-2">
               {["FP2級", "AFP", "2児の母"].map(tag => (
                 <span key={tag} className="text-xs bg-white text-rose-600 font-black px-2 py-0.5 rounded-full">{tag}</span>
@@ -28,8 +28,8 @@ export default function AboutPage() {
 
       {/* 基本プロフィール */}
       <div className="bg-white rounded-2xl p-6" style={{border:"3px solid #333", boxShadow:"4px 4px 0px #333"}}>
-        <h2 className="text-base font-black text-gray-800 mb-4 pb-2" style={{borderBottom:"3px solid #fda4af"}}>📋 プロフィール</h2>
-        <div className="space-y-3 text-sm text-gray-600">
+        <h2 className="text-lg font-black text-gray-800 mb-4 pb-2" style={{borderBottom:"3px solid #fda4af"}}>📋 プロフィール</h2>
+        <div className="space-y-3 text-base text-gray-600">
           {[
             { label: "資格", value: "FP2級・AFP（日本FP協会認定）" },
             { label: "家族", value: "2児の母" },
@@ -46,10 +46,10 @@ export default function AboutPage() {
 
       {/* このブログを始めたきっかけ */}
       <div className="bg-white rounded-2xl p-6" style={{border:"3px solid #333", boxShadow:"4px 4px 0px #333"}}>
-        <h2 className="text-base font-black text-gray-800 mb-4 pb-2" style={{borderBottom:"3px solid #fda4af"}}>💡 このブログを始めたきっかけ</h2>
-        <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
+        <h2 className="text-lg font-black text-gray-800 mb-4 pb-2" style={{borderBottom:"3px solid #fda4af"}}>💡 このブログを始めたきっかけ</h2>
+        <div className="space-y-3 text-base text-gray-600 leading-relaxed">
           <p>18歳になった息子から、ある日こう聞かれました。</p>
-          <blockquote className="rounded-xl p-3 italic text-gray-700 text-sm" style={{borderLeft:"4px solid #f43f5e", background:"#fff1f2"}}>
+          <blockquote className="rounded-xl p-3 italic text-gray-700 text-base" style={{borderLeft:"4px solid #f43f5e", background:"#fff1f2"}}>
             「お母さん、NISAって何？やった方がいいの？」
           </blockquote>
           <p>
@@ -69,7 +69,7 @@ export default function AboutPage() {
 
       {/* 実績 */}
       <div className="bg-white rounded-2xl p-6" style={{border:"3px solid #333", boxShadow:"4px 4px 0px #333"}}>
-        <h2 className="text-base font-black text-gray-800 mb-4 pb-2" style={{borderBottom:"3px solid #fda4af"}}>🏅 FP母さんの実績</h2>
+        <h2 className="text-lg font-black text-gray-800 mb-4 pb-2" style={{borderBottom:"3px solid #fda4af"}}>🏅 FP母さんの実績</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
             { icon: "📈", title: "NISA口座開設サポート", desc: "知人2名のNISA開始まで伴走サポート（各3回）", color: "#dcfce7", border: "#86efac" },
@@ -78,9 +78,9 @@ export default function AboutPage() {
             { icon: "💬", title: "FP相談サポート", desc: "家族・身近な人へのお金相談に対応", color: "#fce7f3", border: "#f9a8d4" },
           ].map(item => (
             <div key={item.title} className="rounded-xl p-4" style={{background: item.color, border:`2px solid ${item.border}`}}>
-              <div className="text-2xl mb-2">{item.icon}</div>
-              <div className="text-sm font-black text-gray-800 mb-1">{item.title}</div>
-              <div className="text-xs text-gray-600 leading-relaxed">{item.desc}</div>
+              <div className="text-3xl mb-2">{item.icon}</div>
+              <div className="text-base font-black text-gray-800 mb-1">{item.title}</div>
+              <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
             </div>
           ))}
         </div>
@@ -91,7 +91,7 @@ export default function AboutPage() {
         <div className="flex gap-3 items-start">
           <span className="text-3xl">💬</span>
           <div>
-            <p className="text-sm leading-relaxed text-rose-50">
+            <p className="text-base leading-relaxed text-rose-50">
               「お金のことって、勉強しなきゃいけないのはわかってる。でも難しくて…」
               そんな方のそばで話す、お金の相談相手になりたいと思っています。
               一緒に、少しずつ学んでいきましょう。
