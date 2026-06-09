@@ -14,13 +14,13 @@ function renderContent(content: string) {
   for (const line of lines) {
     if (line.startsWith("## ")) {
       elements.push(
-        <h2 key={key++} className="text-lg font-black text-gray-900 mt-8 mb-3 pb-2 border-b-2 border-rose-200">
+        <h2 key={key++} className="text-lg font-black text-gray-900 mt-8 mb-3 pb-2" style={{borderBottom:"3px solid #fda4af"}}>
           {line.slice(3)}
         </h2>
       );
     } else if (line.startsWith("### ")) {
       elements.push(
-        <h3 key={key++} className="text-base font-bold text-rose-700 mt-5 mb-2">
+        <h3 key={key++} className="text-base font-black text-rose-600 mt-5 mb-2">
           {line.slice(4)}
         </h3>
       );
@@ -30,17 +30,31 @@ function renderContent(content: string) {
       elements.push(<div key={key++} className="h-2" />);
     } else if (line.startsWith("> ")) {
       elements.push(
-        <blockquote key={key++} className="border-l-4 border-rose-300 pl-4 py-1 bg-rose-50 rounded-r-xl my-3 text-gray-600 text-sm italic">
+        <blockquote key={key++} className="my-3 text-gray-600 text-sm italic rounded-xl p-3" style={{borderLeft:"4px solid #fda4af", background:"#fff1f2"}}>
           {line.slice(2)}
         </blockquote>
       );
+    } else if (line.startsWith("| ")) {
+      // テーブル行
+      const cells = line.split("|").filter(c => c.trim() !== "");
+      if (cells.every(c => c.trim().match(/^[-:]+$/))) {
+        // 区切り行はスキップ
+      } else {
+        elements.push(
+          <div key={key++} className="flex gap-2 text-sm py-2" style={{borderBottom:"1px solid #fce7f3"}}>
+            {cells.map((cell, i) => (
+              <div key={i} className={`flex-1 ${i === 0 ? "text-rose-700 font-bold" : "text-gray-700"}`}>{cell.trim()}</div>
+            ))}
+          </div>
+        );
+      }
     } else {
       const parts = line.split(/(\*\*[^*]+\*\*)/g);
       elements.push(
         <p key={key++} className="text-gray-700 leading-relaxed text-[15px]">
           {parts.map((part, j) =>
             part.startsWith("**") && part.endsWith("**")
-              ? <strong key={j} className="text-gray-900 font-bold">{part.slice(2, -2)}</strong>
+              ? <strong key={j} className="text-gray-900 font-black">{part.slice(2, -2)}</strong>
               : part
           )}
         </p>
@@ -67,64 +81,75 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
       <article>
         {/* タイトルカード */}
-        <div className="bg-white rounded-3xl shadow-sm p-6 border border-rose-100 mb-4">
+        <div className="bg-white rounded-2xl p-6 mb-4" style={{border:"3px solid #333", boxShadow:"5px 5px 0px #333"}}>
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs bg-rose-100 text-rose-700 px-3 py-0.5 rounded-full font-bold">{post.category}</span>
+            <span className="text-xs bg-rose-100 text-rose-700 font-black px-3 py-0.5 rounded-full" style={{border:"1.5px solid #fda4af"}}>{post.category}</span>
             <span className="text-xs text-gray-400">{post.date}</span>
           </div>
           <h1 className="text-xl font-black text-gray-900 leading-snug">{post.title}</h1>
         </div>
 
         {/* 著者プロフィール */}
-        <div className="bg-white rounded-2xl shadow-sm p-4 border border-rose-100 mb-4 flex items-center gap-4">
-          <span className="text-4xl">👩‍💼</span>
+        <div className="bg-white rounded-2xl p-4 mb-4 flex items-center gap-4" style={{border:"3px solid #333", boxShadow:"4px 4px 0px #333"}}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/avatar2.png"
+            alt="FP母さん"
+            className="shrink-0 w-12 h-12 rounded-full object-cover"
+            style={{}}
+          />
           <div>
-            <div className="text-sm font-black text-rose-700">FP母さん</div>
-            <div className="text-xs text-gray-500 mt-0.5">FP2級・AFP保有。2児の母。<br />「難しいことを、やさしい言葉で」をモットーに発信中。</div>
+            <div className="text-sm font-black text-rose-600">FP母さん</div>
+            <div className="text-xs text-gray-500 mt-0.5">FP2級・AFP保有。「難しいことを、やさしい言葉で」がモットー。</div>
           </div>
         </div>
 
         {/* 本文 */}
-        <div className="bg-white rounded-3xl shadow-sm p-6 border border-rose-100 mb-4 space-y-1">
+        <div className="bg-white rounded-2xl p-6 mb-4 space-y-1" style={{border:"3px solid #333", boxShadow:"4px 4px 0px #333"}}>
           {renderContent(post.content)}
         </div>
 
         {/* アフィリエイトバナー */}
         {post.affiliate && (
-          <div className="bg-rose-600 rounded-3xl shadow-sm p-6 mb-4">
+          <div className="rounded-2xl p-6 mb-4" style={{background:"#fff1f2", border:"3px solid #e11d48", boxShadow:"5px 5px 0px #e11d48"}}>
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-white text-lg">🍀</span>
-              <span className="text-white text-sm font-black">FP母さんが実際に使っているサービス</span>
+              <span className="text-lg">🍀</span>
+              <span className="text-rose-700 text-sm font-black">FP母さんが実際に使っているサービス</span>
             </div>
-            <p className="text-rose-100 text-sm leading-relaxed mb-4">{post.affiliate.comment}</p>
+            <p className="text-gray-600 text-sm leading-relaxed mb-4">{post.affiliate.comment}</p>
             <a
               href={post.affiliate.url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="block w-full text-center bg-white text-rose-700 font-black py-3 px-6 rounded-2xl transition-all hover:bg-rose-50 text-sm shadow"
+              className="block w-full text-center text-white font-black py-3 px-6 rounded-xl text-sm transition-all"
+              style={{background:"#e11d48", border:"3px solid #9f1239", boxShadow:"3px 3px 0px #9f1239"}}
             >
               {post.affiliate.label} →
             </a>
-            <p className="text-rose-200 text-xs mt-3 text-center">※ アフィリエイトリンクを含みます</p>
+            <p className="text-gray-400 text-xs mt-3 text-center">※ アフィリエイトリンクを含みます</p>
           </div>
         )}
 
         {/* 母さんメモ */}
-        <div className="bg-white rounded-2xl shadow-sm p-5 border border-rose-100 mb-6">
+        <div className="bg-white rounded-2xl p-5 mb-6" style={{border:"3px solid #333", boxShadow:"4px 4px 0px #333"}}>
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xl">📝</span>
             <span className="text-sm font-black text-gray-700">母さんメモ</span>
           </div>
           <p className="text-xs text-gray-500 leading-relaxed">
             この記事の内容は一般的な情報提供を目的としています。個別の投資・金融判断はご自身の責任でお願いします。
-            「もっと詳しく知りたい」「自分の場合はどうなる？」という方は、FP資格を持つ専門家への相談もおすすめです。
+            「もっと詳しく知りたい」という方は、FP資格を持つ専門家への相談もおすすめです。
           </p>
         </div>
       </article>
 
       {/* 戻るボタン */}
       <div className="text-center">
-        <Link href="/" className="inline-block text-sm text-rose-600 font-bold hover:underline">
+        <Link
+          href="/"
+          className="inline-block text-sm text-white font-black px-5 py-2 rounded-full transition-all"
+          style={{background:"#e11d48", border:"3px solid #9f1239", boxShadow:"3px 3px 0px #9f1239"}}
+        >
           ← 記事一覧に戻る
         </Link>
       </div>
