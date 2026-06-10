@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <img
                     src="/avatar2.png"
                     alt="FP母さん"
-                    className="w-48 h-48"
+                    className="w-24 h-24 sm:w-48 sm:h-48"
                     style={{borderRadius:"50%", objectFit:"cover", objectPosition:"center top"}}
                   />
                 </div>
