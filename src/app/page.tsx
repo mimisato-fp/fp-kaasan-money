@@ -24,7 +24,7 @@ export default function Home() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {CATEGORY_CARDS.map(cat => (
             <div
-              key={cat.label}
+              key={cat.key}
               className="rounded-2xl p-4 cursor-pointer transition-all"
               style={{
                 background: cat.color,
