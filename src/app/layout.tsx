@@ -2,9 +2,32 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 
+// サイトの基本情報（検索エンジン・SNSカード用）
+const SITE_NAME = "FP母さんが息子に教えたお金の話";
+const SITE_DESCRIPTION =
+  "FP2級・AFP保有の母が、18歳の息子に伝えたお金の知識をブログにまとめました。NISA・証券口座・節約・投資など、難しくない言葉でわかりやすく解説します。";
+
 export const metadata: Metadata = {
-  title: "FP母さんが息子に教えたお金の話",
-  description: "FP2級・AFP保有の母が、18歳の息子に伝えたお金の知識をブログにまとめました。NISA・証券口座・節約・投資など、難しくない言葉でわかりやすく解説します。",
+  metadataBase: new URL("https://fp-kaasan-money.akimotosatomihappy.workers.dev"),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`, // 記事ページは「記事名 | サイト名」になる
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    type: "website",
+    locale: "ja_JP",
+    images: [{ url: "/avatar2.png" }],
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: ["/avatar2.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
