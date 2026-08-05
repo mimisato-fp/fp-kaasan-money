@@ -94,8 +94,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="bg-white border-t-4 border-rose-400 mt-12">
           <div className="max-w-3xl mx-auto px-4 py-6 text-center">
             <div className="text-2xl mb-2">💰</div>
-            <div className="font-black text-rose-500 text-sm mb-1">FP母さんが息子に教えたお金の話</div>
-            <p className="text-xs text-gray-400 mb-3">本ブログは情報提供を目的としており、個別の投資・金融アドバイスではありません。</p>
+            <div className="font-black text-rose-500 text-sm mb-3">FP母さんが息子に教えたお金の話</div>
+
+            {/* サイト内リンク（ASP審査・法令対応のため必ず表示） */}
+            <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2 mb-4">
+              <Link href="/about" className="text-xs font-black text-gray-600 hover:text-rose-500 transition-colors">母さんとは？</Link>
+              <Link href="/privacy" className="text-xs font-black text-gray-600 hover:text-rose-500 transition-colors">プライバシーポリシー</Link>
+              <Link href="/disclaimer" className="text-xs font-black text-gray-600 hover:text-rose-500 transition-colors">免責事項</Link>
+              <Link href="/contact" className="text-xs font-black text-gray-600 hover:text-rose-500 transition-colors">お問い合わせ</Link>
+            </nav>
+
+            <p className="text-xs text-gray-400 mb-1">本ブログは情報提供を目的としており、個別の投資・金融アドバイスではありません。</p>
+            <p className="text-xs text-gray-400 mb-3">当ブログはアフィリエイトプログラムに参加しており、広告を含む記事があります。</p>
             <p className="text-xs text-gray-300">© 2026 FP母さんが息子に教えたお金の話</p>
           </div>
         </footer>
